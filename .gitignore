@@ -5,3 +5,6 @@ Assets/
 desktop.ini
 Thumbs.db
 .DS_Store
+
+# Local agent instructions (contains machine-specific paths)
+AGENTS.md
