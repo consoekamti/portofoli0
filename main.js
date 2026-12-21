@@ -547,58 +547,58 @@ function getTimelinePhotos(title) {
 
   if (lowerTitle.includes('subcontractor')) {
     return [
-      { label: 'ucm 1', src: 'Assets/experience/exp_12/1.jpeg' },
-      { label: 'ucm 2', src: 'Assets/experience/exp_12/2.jpeg' },
+      { label: 'ucm 1', src: getDriveMediaUrl('Assets/experience/exp_12/1.jpeg') },
+      { label: 'ucm 2', src: getDriveMediaUrl('Assets/experience/exp_12/2.jpeg') },
     ];
   }
 
   if (lowerTitle.includes('safmc 2026')) {
     return [
-      { label: 'SAFMC 2026 Photo 1', src: 'Assets/achievement/ach_15/1.jpeg' },
-      { label: 'SAFMC 2026 Photo 2', src: 'Assets/achievement/ach_15/2.jpeg' },
-      { label: 'SAFMC 2026 Photo 3', src: 'Assets/achievement/ach_15/3.jpeg' },
-      { label: 'SAFMC 2026 Photo 4', src: 'Assets/achievement/ach_15/4.jpeg' },
+      { label: 'SAFMC 2026 Photo 1', src: getDriveMediaUrl('Assets/achievement/ach_15/1.jpeg') },
+      { label: 'SAFMC 2026 Photo 2', src: getDriveMediaUrl('Assets/achievement/ach_15/2.jpeg') },
+      { label: 'SAFMC 2026 Photo 3', src: getDriveMediaUrl('Assets/achievement/ach_15/3.jpeg') },
+      { label: 'SAFMC 2026 Photo 4', src: getDriveMediaUrl('Assets/achievement/ach_15/4.jpeg') },
     ];
   }
 
   if (lowerTitle.includes('wepc')) {
     return [
-      { label: 'WEPC 2025 Photo 1', src: 'Assets/achievement/ach_14/1.jpeg' },
-      { label: 'WEPC 2025 Photo 2', src: 'Assets/achievement/ach_14/2.jpeg' },
-      { label: 'WEPC 2025 Photo 3', src: 'Assets/achievement/ach_14/3.jpeg' },
+      { label: 'WEPC 2025 Photo 1', src: getDriveMediaUrl('Assets/achievement/ach_14/1.jpeg') },
+      { label: 'WEPC 2025 Photo 2', src: getDriveMediaUrl('Assets/achievement/ach_14/2.jpeg') },
+      { label: 'WEPC 2025 Photo 3', src: getDriveMediaUrl('Assets/achievement/ach_14/3.jpeg') },
     ];
   }
 
     if (lowerTitle.includes('atmi')) {
     return [
-      { label: 'ATMI 2025 Photo 1', src: 'Assets/achievement/ach_12/1.jpeg' },
-      { label: 'ATMI 2025 Photo 2', src: 'Assets/achievement/ach_12/2.jpeg' },
-      { label: 'ATMI 2025 Photo 3', src: 'Assets/achievement/ach_12/3.jpeg' },
-      { label: 'ATMI 2025 Photo 4', src: 'Assets/achievement/ach_12/4.jpeg' },
-      { label: 'ATMI 2025 Photo 5', src: 'Assets/achievement/ach_12/5.jpeg' },
-      { label: 'ATMI 2025 Photo 6', src: 'Assets/achievement/ach_12/6.jpeg' },
-      { label: 'ATMI 2025 Photo 7', src: 'Assets/achievement/ach_12/7.jpeg' },
-      { label: 'ATMI 2025 Photo 8', src: 'Assets/achievement/ach_12/8.jpeg' },
+      { label: 'ATMI 2025 Photo 1', src: getDriveMediaUrl('Assets/achievement/ach_12/1.jpeg') },
+      { label: 'ATMI 2025 Photo 2', src: getDriveMediaUrl('Assets/achievement/ach_12/2.jpeg') },
+      { label: 'ATMI 2025 Photo 3', src: getDriveMediaUrl('Assets/achievement/ach_12/3.jpeg') },
+      { label: 'ATMI 2025 Photo 4', src: getDriveMediaUrl('Assets/achievement/ach_12/4.jpeg') },
+      { label: 'ATMI 2025 Photo 5', src: getDriveMediaUrl('Assets/achievement/ach_12/5.jpeg') },
+      { label: 'ATMI 2025 Photo 6', src: getDriveMediaUrl('Assets/achievement/ach_12/6.jpeg') },
+      { label: 'ATMI 2025 Photo 7', src: getDriveMediaUrl('Assets/achievement/ach_12/7.jpeg') },
+      { label: 'ATMI 2025 Photo 8', src: getDriveMediaUrl('Assets/achievement/ach_12/8.jpeg') },
     ];
   }
 
   if (lowerTitle.includes('safmc 2025')) {
     return [
-      { label: 'SAFMC 2025 Photo 1', src: 'Assets/achievement/ach_13/1.jpeg' },
-      { label: 'SAFMC 2025 Photo 2', src: 'Assets/achievement/ach_13/2.jpeg' },
-      { label: 'SAFMC 2025 Photo 3', src: 'Assets/achievement/ach_13/3.jpeg' },
-      { label: 'SAFMC 2025 Photo 4', src: 'Assets/achievement/ach_13/4.jpeg' },
-      { label: 'SAFMC 2025 Photo 5', src: 'Assets/achievement/ach_13/5.jpeg' },
-      { label: 'SAFMC 2025 Photo 6', src: 'Assets/achievement/ach_13/6.jpeg' },
+      { label: 'SAFMC 2025 Photo 1', src: getDriveMediaUrl('Assets/achievement/ach_13/1.jpeg') },
+      { label: 'SAFMC 2025 Photo 2', src: getDriveMediaUrl('Assets/achievement/ach_13/2.jpeg') },
+      { label: 'SAFMC 2025 Photo 3', src: getDriveMediaUrl('Assets/achievement/ach_13/3.jpeg') },
+      { label: 'SAFMC 2025 Photo 4', src: getDriveMediaUrl('Assets/achievement/ach_13/4.jpeg') },
+      { label: 'SAFMC 2025 Photo 5', src: getDriveMediaUrl('Assets/achievement/ach_13/5.jpeg') },
+      { label: 'SAFMC 2025 Photo 6', src: getDriveMediaUrl('Assets/achievement/ach_13/6.jpeg') },
     ];
   }  
 
   if (lowerTitle.includes('robocon')) {
     return [
-      { label: 'robocon Photo 1', src: 'Assets/achievement/ach_9/1.jpeg' },
-      { label: 'robocon Photo 2', src: 'Assets/achievement/ach_9/2.jpeg' },
-      { label: 'robocon Photo 3', src: 'Assets/achievement/ach_9/3.jpeg' },
-      { label: 'robocon Photo 4', src: 'Assets/achievement/ach_9/4.jpeg' },
+      { label: 'robocon Photo 1', src: getDriveMediaUrl('Assets/achievement/ach_9/1.jpeg') },
+      { label: 'robocon Photo 2', src: getDriveMediaUrl('Assets/achievement/ach_9/2.jpeg') },
+      { label: 'robocon Photo 3', src: getDriveMediaUrl('Assets/achievement/ach_9/3.jpeg') },
+      { label: 'robocon Photo 4', src: getDriveMediaUrl('Assets/achievement/ach_9/4.jpeg') },
     ];
   }  
 

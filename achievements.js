@@ -1,5 +1,4 @@
-var googleDriveImage = fileId => fileId ? `https://drive.google.com/uc?export=view&id=${fileId}` : '';
-const achievementPhoto = (achievementNumber, filename) => `Assets/achievement/ach_${achievementNumber}/${filename}`;
+const achievementPhoto = (achievementNumber, filename) => window.getDriveMediaUrl(`Assets/achievement/ach_${achievementNumber}/${filename}`);
 
 window.achievementItems = [
   {

@@ -1,4 +1,4 @@
-const projectPhoto = (projectNumber, filename) => `Assets/project/project_${projectNumber}/${filename}`;
+const projectPhoto = (projectNumber, filename) => window.getDriveMediaUrl(`Assets/project/project_${projectNumber}/${filename}`);
 
 window.projectItems = [
   {

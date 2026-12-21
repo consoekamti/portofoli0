@@ -1,5 +1,4 @@
-var googleDriveImage = fileId => fileId ? `https://drive.google.com/uc?export=view&id=${fileId}` : '';
-const experiencePhoto = (experienceNumber, filename) => `Assets/experience/exp_${experienceNumber}/${filename}`;
+const experiencePhoto = (experienceNumber, filename) => window.getDriveMediaUrl(`Assets/experience/exp_${experienceNumber}/${filename}`);
 
 window.experienceItems = [
   {
