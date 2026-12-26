@@ -26,7 +26,7 @@
   --font-mono: 'Inter', sans-serif;
 
   --nav-h: 72px;
-  --anchor-offset: calc(var(--nav-h) + 32px);
+  --anchor-offset: var(--nav-h);
   --radius: 12px;
   --radius-sm: 6px;
   --shadow: 0 4px 24px rgba(0,0,0,0.06);

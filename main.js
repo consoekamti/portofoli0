@@ -959,15 +959,28 @@ function initScrollEffects() {
     backTop && backTop.classList.toggle('visible', y > 400);
 
     // Active nav link highlight
-    sections.forEach(s => {
-      const top = s.offsetTop - 100;
-      const bottom = top + s.offsetHeight;
-      if (y >= top && y < bottom) {
-        navLinks.forEach(a => a.classList.remove('active'));
-        const active = document.querySelector(`.nav-links a[href="#${s.id}"]`);
-        if (active) active.classList.add('active');
-      }
-    });
+    const navOffset = (nav ? nav.offsetHeight : 72) + 24;
+    const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 4;
+    let currentId = '';
+
+    if (atBottom && sections.length) {
+      currentId = sections[sections.length - 1].id;
+    } else {
+      sections.forEach(s => {
+        if (s.hidden) return;
+        const top = s.offsetTop - navOffset;
+        const bottom = top + s.offsetHeight;
+        if (y >= top && y < bottom) {
+          currentId = s.id;
+        }
+      });
+    }
+
+    if (currentId) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const active = document.querySelector(`.nav-links a[href="#${currentId}"]`);
+      if (active) active.classList.add('active');
+    }
 
     // Reveal on scroll
     document.querySelectorAll('.reveal').forEach(el => {

@@ -84,11 +84,88 @@ window.achievementItems = [
     ]
   },
   { period: 'January 2022 | City Level', title: '🥈 2nd Place - Trofeo Yonif', org: 'Futsal Competition - PDO FC' },
-  { period: 'December 2021 | Province Level', title: '🥇 1st Place - Trofeo PS 780', org: 'Futsal Competition - PDO FC' },
-  { period: 'July 2021 | Province Level', title: '🥈 2nd Place - Traditional Music Creation', org: 'FLS2N - Festival Lomba Seni Siswa Nasional' },
-  { period: 'November 2019 | City Level', title: '🥉 3rd Place - Church Music Festival', org: '9th church music festival' },
-  { period: 'October 2019 | City Level', title: '🥇 1st Place - ATB JHS Jingle Creation', org: 'Adya Tirta Batam - Jingle Competition' },
-  { period: 'April 2019 | City Level', title: '🥈 2nd Place - Traditional Music Creation', org: 'FLS2N - Festival Lomba Seni Siswa Nasional' },
-  { period: 'March 2019 | Pre-City Level', title: '🥇 1st Place - Traditional Music Creation', org: 'FLS2N - Festival Lomba Seni Siswa Nasional' },
-  { period: 'March 2018 | City Level', title: '🥉 3rd Place - National Student GALA', org: 'Soccer Competition' }
+  {
+    period: 'December 2021 | Province Level',
+    title: '🥇 1st Place - Trofeo PS 780',
+    org: 'Futsal Competition - PDO FC',
+    photos: [
+      { label: 'Trofeo PS 780 Photo 1', src: achievementPhoto(7, '1.jpeg') },
+      { label: 'Trofeo PS 780 Photo 2', src: achievementPhoto(7, '2.jpeg') },
+      { label: 'Trofeo PS 780 Photo 3', src: achievementPhoto(7, '3.jpeg') },
+      { label: 'Trofeo PS 780 Photo 4', src: achievementPhoto(7, '4.jpeg') }
+    ]
+  },
+  {
+    period: 'July 2021 | Province Level',
+    title: '🥈 2nd Place - Traditional Music Creation',
+    org: 'FLS2N - Festival Lomba Seni Siswa Nasional',
+    photos: [
+      { label: 'FLS2N 2021 Photo 1', src: achievementPhoto(6, '1.jpeg') },
+      { label: 'FLS2N 2021 Photo 2', src: achievementPhoto(6, '2.jpeg') },
+      { label: 'FLS2N 2021 Photo 3', src: achievementPhoto(6, '3.jpeg') },
+      { label: 'FLS2N 2021 Photo 4', src: achievementPhoto(6, '4.jpeg') },
+      { label: 'FLS2N 2021 Photo 5', src: achievementPhoto(6, '5.jpeg') }
+    ]
+  },
+  {
+    period: 'November 2019 | City Level',
+    title: '🥉 3rd Place - Church Music Festival',
+    org: '9th church music festival',
+    photos: [
+      { label: 'Church Music Festival Photo 1', src: achievementPhoto(5, '1.jpeg') },
+      { label: 'Church Music Festival Photo 2', src: achievementPhoto(5, '2.jpeg') },
+      { label: 'Church Music Festival Photo 3', src: achievementPhoto(5, '3.jpeg') },
+      { label: 'Church Music Festival Photo 4', src: achievementPhoto(5, '4.jpeg') }
+    ]
+  },
+  {
+    period: 'October 2019 | City Level',
+    title: '🥇 1st Place - ATB JHS Jingle Creation',
+    org: 'Adya Tirta Batam - Jingle Competition',
+    photos: [
+      { label: 'ATB Jingle Photo 1', src: achievementPhoto(4, '1.jpeg') },
+      { label: 'ATB Jingle Photo 2', src: achievementPhoto(4, '2.jpeg') },
+      { label: 'ATB Jingle Photo 3', src: achievementPhoto(4, '3.jpeg') },
+      { label: 'ATB Jingle Photo 4', src: achievementPhoto(4, '4.jpeg') },
+      { label: 'ATB Jingle Photo 5', src: achievementPhoto(4, '5.jpeg') },
+      { label: 'ATB Jingle Photo 6', src: achievementPhoto(4, '6.jpeg') }
+    ]
+  },
+  {
+    period: 'April 2019 | City Level',
+    title: '🥈 2nd Place - Traditional Music Creation',
+    org: 'FLS2N - Festival Lomba Seni Siswa Nasional',
+    photos: [
+      { label: 'FLS2N Apr 2019 Photo 1', src: achievementPhoto(3, '1.jpeg') },
+      { label: 'FLS2N Apr 2019 Photo 2', src: achievementPhoto(3, '2.jpeg') },
+      { label: 'FLS2N Apr 2019 Photo 3', src: achievementPhoto(3, '3.jpeg') },
+      { label: 'FLS2N Apr 2019 Photo 4', src: achievementPhoto(3, '4.jpeg') },
+      { label: 'FLS2N Apr 2019 Photo 5', src: achievementPhoto(3, '5.jpeg') }
+    ]
+  },
+  {
+    period: 'March 2019 | Pre-City Level',
+    title: '🥇 1st Place - Traditional Music Creation',
+    org: 'FLS2N - Festival Lomba Seni Siswa Nasional',
+    photos: [
+      { label: 'FLS2N Mar 2019 Photo 1', src: achievementPhoto(2, '1.jpeg') },
+      { label: 'FLS2N Mar 2019 Photo 2', src: achievementPhoto(2, '2.jpeg') },
+      { label: 'FLS2N Mar 2019 Photo 3', src: achievementPhoto(2, '3.jpeg') },
+      { label: 'FLS2N Mar 2019 Photo 4', src: achievementPhoto(2, '4.jpeg') }
+    ]
+  },
+  {
+    period: 'March 2018 | City Level',
+    title: '🥉 3rd Place - National Student GALA',
+    org: 'Soccer Competition',
+    photos: [
+      { label: 'Student GALA Photo 1', src: achievementPhoto(1, '1.jpeg') },
+      { label: 'Student GALA Photo 2', src: achievementPhoto(1, '2.jpeg') },
+      { label: 'Student GALA Photo 3', src: achievementPhoto(1, '3.jpeg') },
+      { label: 'Student GALA Photo 4', src: achievementPhoto(1, '4.jpeg') },
+      { label: 'Student GALA Photo 5', src: achievementPhoto(1, '5.jpeg') },
+      { label: 'Student GALA Photo 6', src: achievementPhoto(1, '6.jpeg') },
+      { label: 'Student GALA Photo 7', src: achievementPhoto(1, '7.jpeg') }
+    ]
+  }
 ];

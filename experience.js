@@ -83,16 +83,33 @@ window.experienceItems = [
   {
     period: 'Jan 2021 - Jun 2022',
     title: 'Member of The Robotics Dept.',
-    org: 'Mechatronics Engineering, Public Vocational School 1'
+    org: 'Mechatronics Engineering, Public Vocational School 1',
+    photos: [
+      { label: 'Robotics Dept Photo 1', src: experiencePhoto(3, '1.jpg') },
+      { label: 'Robotics Dept Photo 2', src: experiencePhoto(3, '2.jpg') },
+      { label: 'Robotics Dept Photo 3', src: experiencePhoto(3, '3.jpg') }
+    ]
   },
   {
     period: 'Jul 2020 - Jul 2021',
     title: 'Member of Music Organization',
-    org: '"Seni Drama Tari & Musik" Public Vocational School 1'
+    org: '"Seni Drama Tari & Musik" Public Vocational School 1',
+    photos: [
+      { label: 'Music Organization Photo 1', src: experiencePhoto(2, '1.jpeg') },
+      { label: 'Music Organization Photo 2', src: experiencePhoto(2, '2.jpeg') },
+      { label: 'Music Organization Photo 3', src: experiencePhoto(2, '3.jpeg') },
+      { label: 'Music Organization Photo 4', src: experiencePhoto(2, '4.jpeg') }
+    ]
   },
   {
     period: 'Jul 2020 - Dec 2021',
     title: 'Member of PDO',
-    org: '"Persekutuan Doa Oikumene" Public Vocational School 1'
+    org: '"Persekutuan Doa Oikumene" Public Vocational School 1',
+    photos: [
+      { label: 'PDO Photo 1', src: experiencePhoto(1, '1.jpeg') },
+      { label: 'PDO Photo 2', src: experiencePhoto(1, '2.jpeg') },
+      { label: 'PDO Photo 3', src: experiencePhoto(1, '3.jpeg') },
+      { label: 'PDO Photo 4', src: experiencePhoto(1, '4.jpeg') }
+    ]
   }
 ];

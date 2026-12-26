@@ -7,7 +7,7 @@ const DRIVE_ASSETS_FOLDER_ID = '1SvtRH95EA3wAH-GZV1ptGI65GYcyKNAl';
 
 const DRIVE_FILE_IDS = {
   // Root
-  'Assets/CV_Thompson.pdf': '1b57FQ2BV5-noQffiPbx2XhCdm6w85JPF',
+  'Assets/CV - Thompson Ray Sihite.pdf': '1kocS2ytYZCis3Z1ZzlO4jURJl2ETGXu_',
   'Assets/stickman-placeholder.svg': '1MrD54GwWU2-cvSM_G2ikZzhVGCQ4UTn4',
 
   // Profile
@@ -23,10 +23,66 @@ const DRIVE_FILE_IDS = {
   'Assets/education/smp.jpg': '1O9bTZ9EdHfNbiR349fSS5evLF4mkDvfv',
 
   // Experience
+  'Assets/experience/exp_1/1.jpeg': '1vxx7_o3K9fNArqORTul2mkTja2GGZYBS',
+  'Assets/experience/exp_1/2.jpeg': '1LG0CHkvNT8-pFIDSm1xAdXnewgP0FQNJ',
+  'Assets/experience/exp_1/3.jpeg': '1EfDLHbHfI2pPD-cg2bZM1Vy1VtCimR3N',
+  'Assets/experience/exp_1/4.jpeg': '1XNneRN9gO67OKqLMFvdfN9_ezVFD3DM4',
+
+  'Assets/experience/exp_2/1.jpeg': '1Bk2drKCKrTugWs_UwMOy4tEmc2kpBfZV',
+  'Assets/experience/exp_2/2.jpeg': '1qMucpXQQIZkzI1Q9vKuAOHqrH5PiI5cH',
+  'Assets/experience/exp_2/3.jpeg': '15Xazhlg33lwacnGxtbx6xPpy4frcCx97',
+  'Assets/experience/exp_2/4.jpeg': '1mAnWgayPGMqAf1bxRV0-uvlyEoyFrhQF',
+
+  'Assets/experience/exp_3/1.jpg': '1bQ0UY153mg4kjLEEg1TOcmI9hFzdXzzp',
+  'Assets/experience/exp_3/2.jpg': '1lrKwD0Fi3OWbXKy3QY29m0-hf2fo2DUz',
+  'Assets/experience/exp_3/3.jpg': '1v5s845wx8dHTkMpq1Y4SJNCLP15aqTOm',
+
   'Assets/experience/exp_12/1.jpeg': '1X38ciGjbu4XTiwn-KtD6ho_RuMZS1KAd',
   'Assets/experience/exp_12/2.jpeg': '1fI76jr_zrPXWpO-_WeFUyjQAYjoIhSQW',
 
   // Achievements
+  'Assets/achievement/ach_1/1.jpeg': '1hgZ2W6UC20a4hCFMFrljaa7sS4xnuf4h',
+  'Assets/achievement/ach_1/2.jpeg': '17UZSEIglL9OcKACXXg8u1c6Blot-Vd3p',
+  'Assets/achievement/ach_1/3.jpeg': '17khnEMGTZD8kqIHKUoAkyp7RhAzWKAJh',
+  'Assets/achievement/ach_1/4.jpeg': '1ciq_RzmZsASOaLpxeu0PHKVH8xI3_p-m',
+  'Assets/achievement/ach_1/5.jpeg': '15i48k2ZhPhx0tn0ixMtz3WnDCcv2QUgt',
+  'Assets/achievement/ach_1/6.jpeg': '1GRRCKFaizDCsrKOuGmy9KcICqtGbkWJC',
+  'Assets/achievement/ach_1/7.jpeg': '1A9eSMbhfEPPiS4m3QTyrDFpPx83QABEK',
+
+  'Assets/achievement/ach_2/1.jpeg': '1etDB83MuDHvmfo0Wnmo_f3qdidelso9s',
+  'Assets/achievement/ach_2/2.jpeg': '1ZvrxcSNJ3mVNroxopD-xImW0AZrB_6uD',
+  'Assets/achievement/ach_2/3.jpeg': '1PvESnCUG4t9URUNWNYfZcqLYOJn7HFEe',
+  'Assets/achievement/ach_2/4.jpeg': '1PlFlniQvz65b-obcAqb-H3VRpioZ04yW',
+
+  'Assets/achievement/ach_3/1.jpeg': '1pt9iLkydGJpM_lj633syW4ytI9EWcfGF',
+  'Assets/achievement/ach_3/2.jpeg': '1aIBwmvp-yot5_Uc-a4SDrgo7L2hhYOth',
+  'Assets/achievement/ach_3/3.jpeg': '1o9d04uMES36kcXCUMXCHRK488IQMLnao',
+  'Assets/achievement/ach_3/4.jpeg': '1nYdfoTl9_cF2zezlSjVS4WVkt3YeIbEM',
+  'Assets/achievement/ach_3/5.jpeg': '1Pi4AmCX8lS5xRa8MRcfn1YYljgaqGifM',
+
+  'Assets/achievement/ach_4/1.jpeg': '1yunuPC6-Zu4FBtL2waLpdd6j0QKbAcQ-',
+  'Assets/achievement/ach_4/2.jpeg': '1yxyBrw6v27HjASdCBTGF3HD-7ynfha4i',
+  'Assets/achievement/ach_4/3.jpeg': '1l78cCRfPyAz79P7aeFlgSs3bAxs17i5Y',
+  'Assets/achievement/ach_4/4.jpeg': '1PYkRyHjP9laEH37ktBka4GQNUOM-osms',
+  'Assets/achievement/ach_4/5.jpeg': '1_Cf1s_ilOykx2RLMTdaR83aA3CaNCytk',
+  'Assets/achievement/ach_4/6.jpeg': '13L0pt_IM-wlpolQZ_wkWqrjEr2mY4KgO',
+
+  'Assets/achievement/ach_5/1.jpeg': '1GHiAgCH5HTiYMlrhAqOK-VkOpx0W9SdA',
+  'Assets/achievement/ach_5/2.jpeg': '1JP45jNPQA_6IEAtMOlQK9LzhcRi-ips5',
+  'Assets/achievement/ach_5/3.jpeg': '19dJubLFSoVuOR6Kea_LrTtyng5MesMLN',
+  'Assets/achievement/ach_5/4.jpeg': '1PY79lv0XIDhBH0QXmO4WXxgDBMDCm8yq',
+
+  'Assets/achievement/ach_6/1.jpeg': '12v7hoYR4x7dsPSmYbkYiQ1JTcQr5gDXS',
+  'Assets/achievement/ach_6/2.jpeg': '12R4JnwnPUXfBOo63C3d8ZLcIPBprQIlP',
+  'Assets/achievement/ach_6/3.jpeg': '1qRyd-7N5FpHd97KtbiOtu1qWow0HWqiX',
+  'Assets/achievement/ach_6/4.jpeg': '1Q3UgSU1nvJZV2iCDFQe7x3ddyZBPcCmO',
+  'Assets/achievement/ach_6/5.jpeg': '1iK6DO3Zpnk7Cm3zLJnAfdxvbEp3SC8hl',
+
+  'Assets/achievement/ach_7/1.jpeg': '1u5e7IgNe8cljCkH8Xv9Gw20jecCckiFf',
+  'Assets/achievement/ach_7/2.jpeg': '1WJXJkt0K0QHIn-mqgxV5jm4381MVbD9I',
+  'Assets/achievement/ach_7/3.jpeg': '1KIXKMbPY006_LXStuaSoAFaUBmKghXnn',
+  'Assets/achievement/ach_7/4.jpeg': '1DfNRDOiHMZ-KqL8ffjgGO0FV06sOtRmv',
+
   'Assets/achievement/ach_9/1.jpeg': '1S0jre2SE4xHdKL7grbtN1brpp3_tdJfD',
   'Assets/achievement/ach_9/2.jpeg': '1280vcB0oKiIRzST6O_6YlRSTehxe-ntu',
   'Assets/achievement/ach_9/3.jpeg': '15Si98NBWEF9fS4-zvocW1elehrJwJcX3',
