@@ -990,6 +990,26 @@ function initScrollEffects() {
     });
   }
 
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    link.addEventListener('click', e => {
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      const navHeight = nav ? nav.offsetHeight : 72;
+      const offset = target.id === 'home' ? 0 : navHeight - 16;
+      const targetTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
+
+      navLinks.forEach(a => a.classList.remove('active'));
+      const matchingNav = document.querySelector(`.nav-links a[href="${href}"]`);
+      if (matchingNav) matchingNav.classList.add('active');
+
+      window.scrollTo({ top: targetTop, behavior: 'smooth' });
+      history.replaceState(null, '', href);
+    });
+  });
+
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll(); // run once on load
 }
