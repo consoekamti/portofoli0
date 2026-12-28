@@ -10,6 +10,21 @@ const DRIVE_FILE_IDS = {
   'Assets/CV - Thompson Ray Sihite.pdf': '1kocS2ytYZCis3Z1ZzlO4jURJl2ETGXu_',
   'Assets/stickman-placeholder.svg': '1MrD54GwWU2-cvSM_G2ikZzhVGCQ4UTn4',
 
+  // Hero Layers
+  'Assets/hero/hero-bg-dark.jpg': '1L3eq1OGG5JSQ1NO6qzujBFSSO9hXWnAC',
+  'Assets/hero/hero-bg-light.jpg': '13Ncn7rV3LgjhFQ_0TyLJimDLjBBjZkIC',
+  'Assets/hero/layer-foreground-left.png': '1HCFH6h98f04dQoeR11MzcDTEN3qPgEW0',
+  'Assets/hero/layer-foreground-right.png': '1CR7NXR5MLDl5ws94gykjoE64_2VJIm4S',
+  'Assets/hero/layer-midground-gate.png': '1RiOcBoUJXEWOvoCmI8ntDE1FNEI6zHGD',
+
+  // Textures
+  'Assets/textures/batik-kawung-dark.svg': '1dp3HkDjVq8KUuSXySJmZ_yBi9BNHckAF',
+  'Assets/textures/batik-kawung-light.svg': '1y0_2Jh3HaaAoT_apE8gefb95h1GdNq1d',
+  'Assets/textures/batik-parang-dark.svg': '19pjCdDYqEXrQPSi8b-nY0-6nsYLlMj2h',
+  'Assets/textures/batik-parang-light.svg': '12r5Wf_J0jxdOzNUUs73malZqvvw0UBnR',
+  'Assets/textures/blueprint-reticle-dark.svg': '1yfQhIqXL7dxK_CBwJk071qcU-SgGOdhx',
+  'Assets/textures/blueprint-reticle-light.svg': '15jO8n6e2BxnXMG5YNQJfliZNMhunfpxk',
+
   // Profile
   'Assets/profile/pp_1.png': '1mhRXCfuvytzGpRJPA7g2r_99WFM_kHq3',
   'Assets/profile/pp_2.png': '16UWE-dVRRyZxH3uXOW8FztHP68WlEe4P',

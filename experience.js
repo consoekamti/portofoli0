@@ -56,11 +56,6 @@ window.experienceItems = [
     org: 'PT Louis Alain | Indonesia'
   },
   {
-    period: 'Jul 2022 - Dec 2022',
-    title: 'PLC Programmer - Project Worker',
-    org: 'PT Louis Alain | Indonesia'
-  },
-  {
     period: 'Jun 2022 - Aug 2023',
     title: 'Chairman of SENDRATASIK',
     org: '"Seni Drama Tari & Musik" Public Vocational School 1'

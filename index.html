@@ -3,73 +3,130 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Thompson Ray — Mechatronics Engineering Portfolio, PLC Programmer & Robotics Enthusiast from Surabaya, Indonesia" />
+  <meta name="description" content="Thompson Ray — Mechatronics Engineering Portfolio, PLC Programmer, Robotics & UAV Systems from Surabaya, Indonesia" />
   <title>Thompson Ray | Portfolio</title>
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
   <!-- Styles -->
-  <link rel="stylesheet" href="style.css?v=20261226" />
+  <link rel="stylesheet" href="style.css?v=20261228" />
 </head>
 <body>
 
   <!-- ================================================
-       MOBILE MENU
+       MOBILE DRAWER MENU
   ================================================ -->
   <div class="mobile-menu" id="mobileMenu">
     <a href="#home"       onclick="closeMobile()">Home</a>
-    <a href="#about"      onclick="closeMobile()">About</a>
-    <a href="#skills"     onclick="closeMobile()">Skills</a>
-    <a href="#education"  onclick="closeMobile()">Education</a>
-    <a href="#experience" onclick="closeMobile()">Experience</a>
-    <a href="#portfolio"  onclick="closeMobile()">Portfolio</a>
-    <a href="#contact"    onclick="closeMobile()">Contact</a>
+    <a href="#about"      onclick="closeMobile()">01 · About</a>
+    <a href="#skills"     onclick="closeMobile()">02 · Skills</a>
+    <a href="#portfolio"  onclick="closeMobile()">03 · Projects</a>
+    <a href="#education"  onclick="closeMobile()">04 · Education</a>
+    <a href="#experience" onclick="closeMobile()">05 · Journey</a>
+    <a href="#contact"    onclick="closeMobile()">06 · Contact</a>
+    <a href="https://drive.google.com/file/d/1kocS2ytYZCis3Z1ZzlO4jURJl2ETGXu_/view?usp=sharing"
+       target="_blank" class="btn btn-primary mobile-cv-btn" onclick="closeMobile()">Download CV</a>
   </div>
 
   <!-- ================================================
-       NAVIGATION
+       FLOATING NAVBAR
   ================================================ -->
   <nav class="nav" id="mainNav">
     <div class="nav-inner">
-
       <a href="#home" class="nav-logo">Econ<span>.</span></a>
 
       <ul class="nav-links">
-        <li><a href="#home"       class="active">Home</a></li>
+        <li><a href="#home" class="active">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#portfolio">Projects</a></li>
         <li><a href="#education">Education</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#experience">Journey</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
-      <a href="https://drive.google.com/file/d/1kocS2ytYZCis3Z1ZzlO4jURJl2ETGXu_/view?usp=sharing"
-         target="_blank" class="nav-cta">Download CV</a>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" aria-pressed="false" title="Switch Light / Dark Mode">
+          <!-- Sun SVG (shown in Dark Mode) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon SVG (shown in Light Mode) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
 
-      <div class="hamburger" id="hamburger" onclick="toggleMobile()">
-        <span></span>
-        <span></span>
-        <span></span>
+        <a href="https://drive.google.com/file/d/1kocS2ytYZCis3Z1ZzlO4jURJl2ETGXu_/view?usp=sharing"
+           target="_blank" class="nav-cta">Download CV</a>
+
+        <button type="button" class="hamburger" id="hamburger" aria-label="Open navigation menu" onclick="toggleMobile()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
-
     </div>
   </nav>
 
   <!-- ================================================
-       HERO
+       CINEMATIC LAYERED HERO
   ================================================ -->
   <section class="hero" id="home">
+    <!-- z-index 1: Background sky/landscape (crossfades with theme) -->
+    <div class="hero-layer hero-bg-layer" data-parallax-speed="0.12" data-mouse-depth="8">
+      <img class="hero-bg hero-bg-light" src="https://lh3.googleusercontent.com/d/13Ncn7rV3LgjhFQ_0TyLJimDLjBBjZkIC=w2000" alt="" aria-hidden="true" />
+      <img class="hero-bg hero-bg-dark" src="https://lh3.googleusercontent.com/d/1L3eq1OGG5JSQ1NO6qzujBFSSO9hXWnAC=w2000" alt="" aria-hidden="true" />
+    </div>
+
+    <!-- z-index 2: Blueprint reticle rotating slowly -->
+    <div class="hero-layer hero-reticle-layer" data-parallax-speed="0.18" data-mouse-depth="12">
+      <img class="hero-reticle hero-reticle-light" src="https://lh3.googleusercontent.com/d/15jO8n6e2BxnXMG5YNQJfliZNMhunfpxk=w800" alt="" aria-hidden="true" />
+      <img class="hero-reticle hero-reticle-dark" src="https://lh3.googleusercontent.com/d/1yfQhIqXL7dxK_CBwJk071qcU-SgGOdhx=w800" alt="" aria-hidden="true" />
+    </div>
+
+    <!-- z-index 3: Giant THOMPSON display typography behind gate -->
+    <div class="hero-layer hero-display-layer" data-parallax-speed="0.24" data-mouse-depth="16">
+      <div class="hero-display-word" aria-hidden="true">THOMPSON</div>
+    </div>
+
+    <!-- z-index 4: Midground Candi Bentar gate + hills + drone -->
+    <div class="hero-layer hero-midground-layer" data-parallax-speed="0.34" data-mouse-depth="22">
+      <img class="hero-gate" src="https://lh3.googleusercontent.com/d/1RiOcBoUJXEWOvoCmI8ntDE1FNEI6zHGD=w2000" alt="" aria-hidden="true" />
+    </div>
+
+    <!-- z-index 5: Foreground left & right accents -->
+    <div class="hero-layer hero-foreground-layer" data-parallax-speed="0.52" data-mouse-depth="32">
+      <img class="hero-fg hero-fg-left" src="https://lh3.googleusercontent.com/d/1HCFH6h98f04dQoeR11MzcDTEN3qPgEW0=w1600" alt="" aria-hidden="true" />
+      <img class="hero-fg hero-fg-right" src="https://lh3.googleusercontent.com/d/1CR7NXR5MLDl5ws94gykjoE64_2VJIm4S=w1600" alt="" aria-hidden="true" />
+    </div>
+
+    <!-- Scrim for guaranteed legibility in both themes -->
+    <div class="hero-layer hero-scrim" aria-hidden="true"></div>
+
+    <!-- z-index 6: Main Hero Content -->
     <div class="container">
       <div class="hero-inner">
-
-        <!-- Left: Text -->
         <div class="hero-content">
           <div class="hero-eyebrow">
             <span class="dot"></span>
@@ -83,8 +140,7 @@
           </h1>
 
           <p class="hero-sub">
-            PLC Programmer &amp; Industrial Automation Specialist based in Surabaya, Indonesia.
-            Passionate about robotics, mechanical design, and smart systems.
+            Mechatronics Engineer — PLC, Robotics &amp; UAV Systems. Based in Surabaya, Indonesia.
           </p>
 
           <div class="hero-btns">
@@ -97,25 +153,24 @@
           </div>
 
           <div class="hero-socials">
-            <a href="https://www.linkedin.com/in/thompson-ray-a907b732a/" target="_blank" class="social-icon" title="LinkedIn">
+            <a href="https://www.linkedin.com/in/thompson-ray-a907b732a/" target="_blank" class="social-icon" title="LinkedIn" aria-label="LinkedIn">
               <i class="fab fa-linkedin-in"></i>
             </a>
-            <a href="https://github.com/consoekamti" target="_blank" class="social-icon" title="GitHub">
+            <a href="https://github.com/consoekamti" target="_blank" class="social-icon" title="GitHub" aria-label="GitHub">
               <i class="fab fa-github"></i>
             </a>
-            <a href="https://wa.link/pphask" target="_blank" class="social-icon" title="WhatsApp">
+            <a href="https://wa.link/pphask" target="_blank" class="social-icon" title="WhatsApp" aria-label="WhatsApp">
               <i class="fab fa-whatsapp"></i>
             </a>
-            <a href="https://www.instagram.com/tmsnn_/" target="_blank" class="social-icon" title="Instagram">
+            <a href="https://www.instagram.com/tmsnn_/" target="_blank" class="social-icon" title="Instagram" aria-label="Instagram">
               <i class="fab fa-instagram"></i>
             </a>
-            <a href="mailto:69.thompsonray@gmail.com" class="social-icon" title="Email">
+            <a href="mailto:69.thompsonray@gmail.com" class="social-icon" title="Email" aria-label="Email">
               <i class="fas fa-envelope"></i>
             </a>
           </div>
         </div>
 
-        <!-- Right: Image -->
         <div class="hero-img-wrap">
           <div class="hero-img-bg">
             <div class="profile-slider" data-profile-slider>
@@ -126,28 +181,27 @@
               <img class="profile-slide" src="https://lh3.googleusercontent.com/d/1DpPqzcP1On2id68U4IY2vsBI3tzfOFet=w1600" alt="Thompson Ray profile photo 5" />
             </div>
           </div>
-
         </div>
-
       </div>
     </div>
 
-    <div class="scroll-hint">
-      <span>Scroll</span>
-      <div class="scroll-arrow">
-        <i class="fas fa-chevron-down" style="font-size:11px"></i>
-      </div>
+    <!-- Chapter index navigation -->
+    <div class="hero-chapters" aria-label="Section index">
+      <a href="#about" class="hero-chapter-link"><span>01</span> About</a>
+      <a href="#skills" class="hero-chapter-link"><span>02</span> Skills</a>
+      <a href="#portfolio" class="hero-chapter-link"><span>03</span> Projects</a>
+      <a href="#education" class="hero-chapter-link"><span>04</span> Education</a>
+      <a href="#experience" class="hero-chapter-link"><span>05</span> Journey</a>
+      <a href="#contact" class="hero-chapter-link"><span>06</span> Contact</a>
     </div>
   </section>
 
   <!-- ================================================
-       ABOUT
+       01 — ABOUT
   ================================================ -->
-  <section class="section about" id="about">
+  <section class="section about has-kawung" id="about">
     <div class="container">
       <div class="about-inner">
-
-        <!-- Left: Image + Stats -->
         <div class="about-img-wrap reveal">
           <div class="about-img-frame">
             <img src="https://lh3.googleusercontent.com/d/1mhRXCfuvytzGpRJPA7g2r_99WFM_kHq3=w1600" alt="Thompson Ray profile photo" loading="lazy" />
@@ -164,18 +218,19 @@
           </div>
         </div>
 
-        <!-- Right: Bio -->
-        <div class="reveal reveal-delay-1">
-          <div class="section-tag">About Me</div>
-          <h2 class="section-title">I'm Econ —<br />Mechatronics Engineering Student</h2>
-          <div class="divider"></div>
+        <div class="reveal">
+          <div class="section-header" style="text-align:left; margin-bottom:24px;">
+            <div class="section-tag"><span class="chapter-num">01</span> About Me</div>
+            <h2 class="section-title">I'm Econ —<br />Mechatronics Engineering Student</h2>
+            <div class="divider" style="margin-left:0;"></div>
+          </div>
 
-          <p style="font-size:15px; color:var(--gray-dark); line-height:1.85; margin-bottom:20px;">
+          <p class="about-body-p">
             I am an enthusiastic <strong>PLC programmer</strong> with expertise in designing and developing
             industrial automation systems. I have hands-on experience in programming, debugging, and integrating
             machine control systems across multiple international projects.
           </p>
-          <p style="font-size:15px; color:var(--gray-dark); line-height:1.85; margin-bottom:32px;">
+          <p class="about-body-p">
             Beyond automation, I am passionate about <strong>2D and 3D mechanical design</strong>, bringing both
             precision and creativity to every engineering challenge. Currently pursuing my Bachelor of Applied
             Mechatronics Engineering at EEPIS, Surabaya.
@@ -212,31 +267,28 @@
             </div>
           </div>
 
-          <div style="margin-top:32px;">
-            <a href="https://drive.google.com/file/d/1x3Wwdhv5ehdZWykT4nHhqMggkg1QzcFw/view?usp=sharing"
+          <div style="margin-top:28px;">
+            <a href="https://drive.google.com/file/d/1kocS2ytYZCis3Z1ZzlO4jURJl2ETGXu_/view?usp=sharing"
                target="_blank" class="btn btn-primary">
               <i class="fas fa-download"></i> Download Resume
             </a>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
   <!-- ================================================
-       SKILLS
+       02 — SKILLS
   ================================================ -->
-  <section class="section skills" id="skills">
+  <section class="section skills has-kawung" id="skills">
     <div class="container">
-
-      <div style="text-align:center; margin-bottom:56px;" class="reveal">
-        <div class="section-tag" style="justify-content:center; gap:10px;">Skills &amp; Abilities</div>
+      <div class="section-header reveal">
+        <div class="section-tag"><span class="chapter-num">02</span> Skills &amp; Abilities</div>
         <h2 class="section-title">My Technical Toolkit</h2>
-        <div class="divider" style="margin:20px auto 0;"></div>
+        <div class="divider"></div>
       </div>
 
-      <!-- Category filter buttons -->
       <div class="skills-cats reveal" id="skillsCats">
         <button class="skills-cat-btn active" data-cat="all">All</button>
         <button class="skills-cat-btn" data-cat="3d">3D Design</button>
@@ -246,338 +298,21 @@
         <button class="skills-cat-btn" data-cat="other">Others</button>
       </div>
 
-      <!-- Rendered by main.js -->
       <div class="skills-grid" id="skillsGrid"></div>
-
     </div>
   </section>
 
   <!-- ================================================
-       EDUCATION
-  ================================================ -->
-  <section class="section education" id="education">
-    <div class="container">
-
-      <div class="reveal">
-        <div class="section-tag">Education</div>
-        <h2 class="section-title">Academic Background</h2>
-        <div class="divider"></div>
-      </div>
-
-      <div class="edu-grid">
-
-        <div class="edu-card reveal">
-          <div class="edu-image">
-            <img src="https://lh3.googleusercontent.com/d/1kS3B4tg8FWhCtlYcxT7kh25LDNnoEckv=w1600" alt="Electronic Engineering Polytechnic Institute of Surabaya building" loading="lazy" />
-          </div>
-          <div class="edu-content">
-          <div class="edu-level">Undergraduate</div>
-          <div class="edu-degree">Bachelor of Applied Mechatronics Engineering</div>
-          <div class="edu-school">
-            <i class="fas fa-university" style="margin-right:6px;"></i>
-            EEPIS — Electronic Engineering Polytechnic Institute of Surabaya
-          </div>
-          <div class="edu-period">
-            <i class="fas fa-calendar" style="margin-right:6px; color:var(--gray-light);"></i>
-            2024 – Present
-          </div>
-          <div class="edu-status pursuing">Currently Pursuing</div>
-          </div>
-        </div>
-
-        <div class="edu-card reveal reveal-delay-1">
-          <div class="edu-image">
-            <img src="https://lh3.googleusercontent.com/d/1E61FBdjzVnFUstfIBgK52yu3zWK6WGKc=w1600" alt="SMKN 1 Batam school building" loading="lazy" />
-          </div>
-          <div class="edu-content">
-          <div class="edu-level">Vocational High School</div>
-          <div class="edu-degree">Mechatronics Engineering</div>
-          <div class="edu-school">
-            <i class="fas fa-school" style="margin-right:6px;"></i>
-            SMK Negeri 1 Batam — Public Vocational School 1 Batam
-          </div>
-          <div class="edu-period">
-            <i class="fas fa-calendar" style="margin-right:6px; color:var(--gray-light);"></i>
-            2020 – 2024
-          </div>
-          <div class="edu-status completed">Completed</div>
-          </div>
-        </div>
-
-        <div class="edu-card reveal reveal-delay-2">
-          <div class="edu-image">
-            <img src="https://lh3.googleusercontent.com/d/1O9bTZ9EdHfNbiR349fSS5evLF4mkDvfv=w1600" alt="SMPN 6 Batam school building" loading="lazy" />
-          </div>
-          <div class="edu-content">
-          <div class="edu-level">Junior High School</div>
-          <div class="edu-degree">Pilot International Standard School</div>
-          <div class="edu-school">
-            <i class="fas fa-school" style="margin-right:6px;"></i>
-             SMP Negeri 6 Batam — Public Junior High School 6 Batam
-          </div>
-          <div class="edu-period">
-            <i class="fas fa-calendar" style="margin-right:6px; color:var(--gray-light);"></i>
-            2017 – 2020
-          </div>
-          <div class="edu-status completed">Completed</div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================
-       EXPERIENCE & ACHIEVEMENTS
-  ================================================ -->
-  <section class="section experience" id="experience">
-    <div class="container">
-
-      <div class="reveal">
-        <div class="section-tag">Experience &amp; Achievements</div>
-        <h2 class="section-title">My Journey</h2>
-        <div class="divider"></div>
-      </div>
-
-      <div class="exp-inner">
-
-        <!-- Experience -->
-        <div class="exp-col reveal">
-          <div class="exp-col-title">
-            <div class="icon orange"><i class="fas fa-briefcase"></i></div>
-            Experience
-          </div>
-          <div class="timeline" data-experience-timeline>
-
-            <div class="timeline-item">
-              <div class="tl-period">Sep 2025 – now</div>
-              <div class="tl-title">Technical Project Manager</div>
-              <div class="tl-org">Cakrawala Skala (CAKSA) – International Aeronautics Research Team</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Jul 2025 – now</div>
-              <div class="tl-title">Cohort Leader</div>
-              <div class="tl-org">Cohort Leader – Mechatronics Engineering of 2024</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Sep 2024 – Sep 2025</div>
-              <div class="tl-title">Mechanic Division</div>
-              <div class="tl-org">Cakrawala Skala (CAKSA) – International Aeronautics Research Team</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Mar 2024 – Jul 2024</div>
-              <div class="tl-title">PLC Programmer — Full-Time</div>
-              <div class="tl-org">PT Djitoe Mesindo Batam, Indonesia</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Jan 2024 – Mar 2024</div>
-              <div class="tl-title">Manual Books Developer — Internship</div>
-              <div class="tl-org">PT Djitoe Mesindo Batam, Indonesia</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Jun 2023 – Jan 2024</div>
-              <div class="tl-title">Mechanic Assemblies — Internship</div>
-              <div class="tl-org">PT Djitoe Mesindo Batam, Indonesia</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Dec 2022 – May 2023</div>
-              <div class="tl-title">PLC Programmer — Subcontractor</div>
-              <div class="tl-org">NXP Semiconductors, Malaysia</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">October 2022</div>
-              <div class="tl-title">Millenial Action, Literation Week</div>
-              <div class="tl-org">Live Performers On Batam City Event</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">September 2022</div>
-              <div class="tl-title">Performers On Provincial 20th Anniversary</div>
-              <div class="tl-org">Modern Traditional Music, Tanjung Pinang</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Jul 2022 – Dec 2022</div>
-              <div class="tl-title">PLC Programmer — Project Worker</div>
-              <div class="tl-org">PT Louis Alain | Indonesia</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Jul 2022 – Dec 2022</div>
-              <div class="tl-title">PLC Programmer — Project Worker</div>
-              <div class="tl-org">PT Louis Alain | Indonesia</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Jun 2022 – Aug 2023</div>
-              <div class="tl-title">Chairman of SENDRATASIK</div>
-              <div class="tl-org">"Seni Drama Tari & Musik" Public Vocational School 1</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Jun 2022 – Jul 2023</div>
-              <div class="tl-title">Live Music Performs In Cafe</div>
-              <div class="tl-org">Reguler Time — Runa Cafe</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Feb 2021 – Feb 2022</div>
-              <div class="tl-title">Leader of PDO</div>
-              <div class="tl-org">"Persekutuan Doa Oikumene" Public Vocational School 1</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Jul 2021 – Mar 2022</div>
-              <div class="tl-title">Leader of Music Organization</div>
-              <div class="tl-org">"Seni Drama Tari & Musik" Public Vocational School 1</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Jan 2021 – Jun 2022</div>
-              <div class="tl-title">Member of The Robotics Dept.</div>
-              <div class="tl-org">Mechatronics Engineering, Public Vocational School 1</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Jul 2020 – Jul 2021</div>
-              <div class="tl-title">Member of Music Organization</div>
-              <div class="tl-org">"Seni Drama Tari & Musik" Public Vocational School 1</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Jul 2020 – Dec 2021</div>
-              <div class="tl-title">Member of PDO</div>
-              <div class="tl-org">"Persekutuan Doa Oikumene" Public Vocational School 1</div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Achievements -->
-        <div class="exp-col reveal reveal-delay-1">
-          <div class="exp-col-title">
-            Achievements
-            <div class="icon green"><i class="fas fa-trophy"></i></div>            
-          </div>
-          <div class="timeline" data-achievement-timeline>
-
-            <div class="timeline-item">
-              <div class="tl-period">Mar – Apr 2026 | International</div>
-              <div class="tl-title">🏅 Judgements Comendation - SAFMC 2026</div>
-              <div class="tl-org">Cat. D1 - Man Machine</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Oct – Nov 2025 | National</div>
-              <div class="tl-title">🥈 2nd Place — WEPC 2025</div>
-              <div class="tl-org">Politeknik Negeri Malang — PLC Competition</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Mar – Apr 2025 | International</div>
-              <div class="tl-title">🥈 2nd Place — SAFMC 2025</div>
-              <div class="tl-org">Cat. D1 - Man Machine</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">February 2025 | National</div>
-              <div class="tl-title">🥈 2nd Place — ATMI CUP 2025</div>
-              <div class="tl-org">Politeknik ATMI Surakarta — PLC Competition</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Oct – Nov 2024 | National</div>
-              <div class="tl-title">🏅 Semi-Finalist — TED</div>
-              <div class="tl-org">Universitas Gadjah Mada PLC Competition</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">October 2024 | National</div>
-              <div class="tl-title">🏅 Semi-Finalist — WEPC</div>
-              <div class="tl-org">Polinema PLC Competition</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">November 2022 | City Level</div>
-              <div class="tl-title">🥇 1st Place — Robocon 2022</div>
-              <div class="tl-org">PoliBatam — Line Followers Competition</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">January 2022 | City Level</div>
-              <div class="tl-title">🥈 2nd Place — Trofeo Yonif</div>
-              <div class="tl-org">Futsal Competition — PDO FC</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">December 2021 | Province Level</div>
-              <div class="tl-title">🥇 1st Place — Trofeo PS 780</div>
-              <div class="tl-org">Futsal Competition — PDO FC</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">July 2021 | Province Level</div>
-              <div class="tl-title">🥈 2nd Place — Traditional Music Creation</div>
-              <div class="tl-org">FLS2N - Festival Lomba Seni Siswa Nasional</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">November 2019 | City Level</div>
-              <div class="tl-title">🥉 3rd Place — Church Music Festival</div>
-              <div class="tl-org">9th church music festival</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">Octber 2019 | City Level</div>
-              <div class="tl-title">🥇 1st Place — ATB JHS Jingle Creation</div>
-              <div class="tl-org">Adya Tirta Batam — Jingle Competition</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">April 2019 | City Level</div>
-              <div class="tl-title">🥈 2nd Place — Traditional Music Creation</div>
-              <div class="tl-org">FLS2N - Festival Lomba Seni Siswa Nasional</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">March 2019 | Pre-City Level</div>
-              <div class="tl-title">🥇 1st Place — Traditional Music Creation</div>
-              <div class="tl-org">FLS2N - Festival Lomba Seni Siswa Nasional</div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="tl-period">March 2018 | City Level</div>
-              <div class="tl-title">🥉 3rd Place — National Student GALA</div>
-              <div class="tl-org">Soccer Competition</div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================
-       PORTFOLIO
+       03 — FEATURED PROJECTS
   ================================================ -->
   <section class="section portfolio" id="portfolio">
     <div class="container">
-
-      <div class="reveal">
-        <div class="section-tag">Portfolio</div>
+      <div class="section-header reveal">
+        <div class="section-tag"><span class="chapter-num">03</span> Portfolio</div>
         <h2 class="section-title">Featured Projects</h2>
         <div class="divider"></div>
       </div>
 
-      <!-- Filter buttons -->
       <div class="portfolio-filter reveal" id="portfolioFilter">
         <button class="filter-btn active" data-filter="all">All Projects</button>
         <button class="filter-btn" data-filter="automation">Automation</button>
@@ -586,104 +321,139 @@
         <button class="filter-btn" data-filter="electronics">Electronics</button>
       </div>
 
-      <!-- Rendered by main.js -->
       <div class="portfolio-grid" id="portfolioGrid"></div>
-
     </div>
   </section>
 
   <!-- ================================================
-       TESTIMONIALS
+       04 — EDUCATION
   ================================================ -->
-  <section class="section testimonials" id="testimonials" hidden>
+  <section class="section education" id="education">
     <div class="container">
-
-      <div style="text-align:center; margin-bottom:56px;" class="reveal">
-        <div class="section-tag" style="justify-content:center;">Testimonials</div>
-        <h2 class="section-title">What People Say</h2>
-        <div class="divider" style="margin:20px auto 0;"></div>
+      <div class="section-header reveal">
+        <div class="section-tag"><span class="chapter-num">04</span> Education</div>
+        <h2 class="section-title">Academic Background</h2>
+        <div class="divider"></div>
       </div>
 
-      <div class="testi-grid">
-
-        <div class="testi-card reveal">
-          <div class="testi-quote">"</div>
-          <div class="testi-stars">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+      <div class="edu-grid">
+        <div class="edu-card reveal">
+          <div class="edu-image">
+            <img src="https://lh3.googleusercontent.com/d/1kS3B4tg8FWhCtlYcxT7kh25LDNnoEckv=w1600" alt="Electronic Engineering Polytechnic Institute of Surabaya building" loading="lazy" />
           </div>
-          <p class="testi-text">
-            Thompson demonstrated exceptional technical skills during his time with us. His PLC programming work
-            was precise and he always delivered on time. A reliable and talented engineer.
-          </p>
-          <div class="testi-author">
-            <div class="testi-avatar">D</div>
-            <div>
-              <div class="testi-name">Supervisor — PT Djitoe</div>
-              <div class="testi-role">Mesindo Batam, Indonesia</div>
+          <div class="edu-content">
+            <div class="edu-level">Undergraduate</div>
+            <div class="edu-degree">Bachelor of Applied Mechatronics Engineering</div>
+            <div class="edu-school">
+              <i class="fas fa-university" style="margin-right:6px;"></i>
+              EEPIS — Electronic Engineering Polytechnic Institute of Surabaya
             </div>
+            <div class="edu-period">
+              <i class="fas fa-calendar" style="margin-right:6px;"></i>
+              2024 – Present
+            </div>
+            <div class="edu-status pursuing">Currently Pursuing</div>
           </div>
         </div>
 
-        <div class="testi-card reveal reveal-delay-1">
-          <div class="testi-quote">"</div>
-          <div class="testi-stars">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        <div class="edu-card reveal">
+          <div class="edu-image">
+            <img src="https://lh3.googleusercontent.com/d/1E61FBdjzVnFUstfIBgK52yu3zWK6WGKc=w1600" alt="SMKN 1 Batam school building" loading="lazy" />
           </div>
-          <p class="testi-text">
-            An outstanding team member at NXP. Thompson's knowledge of automation and ability to solve complex
-            PLC problems on short deadlines was impressive for someone his age.
-          </p>
-          <div class="testi-author">
-            <div class="testi-avatar">N</div>
-            <div>
-              <div class="testi-name">Team Lead — NXP Semiconductors</div>
-              <div class="testi-role">Malaysia</div>
+          <div class="edu-content">
+            <div class="edu-level">Vocational High School</div>
+            <div class="edu-degree">Mechatronics Engineering</div>
+            <div class="edu-school">
+              <i class="fas fa-school" style="margin-right:6px;"></i>
+              SMK Negeri 1 Batam — Public Vocational School 1 Batam
             </div>
+            <div class="edu-period">
+              <i class="fas fa-calendar" style="margin-right:6px;"></i>
+              2020 – 2024
+            </div>
+            <div class="edu-status completed">Completed</div>
           </div>
         </div>
 
-        <div class="testi-card reveal reveal-delay-2">
-          <div class="testi-quote">"</div>
-          <div class="testi-stars">
-            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        <div class="edu-card reveal">
+          <div class="edu-image">
+            <img src="https://lh3.googleusercontent.com/d/1O9bTZ9EdHfNbiR349fSS5evLF4mkDvfv=w1600" alt="SMPN 6 Batam school building" loading="lazy" />
           </div>
-          <p class="testi-text">
-            Thompson's commitment and passion for engineering really shows in everything he does. His achievements
-            at national and international competitions speak to his dedication and skill.
-          </p>
-          <div class="testi-author">
-            <div class="testi-avatar">P</div>
-            <div>
-              <div class="testi-name">Professor — EEPIS Surabaya</div>
-              <div class="testi-role">Electronic Engineering Polytechnic</div>
+          <div class="edu-content">
+            <div class="edu-level">Junior High School</div>
+            <div class="edu-degree">Pilot International Standard School</div>
+            <div class="edu-school">
+              <i class="fas fa-school" style="margin-right:6px;"></i>
+              SMP Negeri 6 Batam — Public Junior High School 6 Batam
             </div>
+            <div class="edu-period">
+              <i class="fas fa-calendar" style="margin-right:6px;"></i>
+              2017 – 2020
+            </div>
+            <div class="edu-status completed">Completed</div>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
   <!-- ================================================
-       CONTACT
+       05 — MY JOURNEY (EXPERIENCE & ACHIEVEMENTS)
   ================================================ -->
-  <section class="section contact" id="contact">
+  <section class="section experience has-kawung" id="experience">
     <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag"><span class="chapter-num">05</span> Experience &amp; Achievements</div>
+        <h2 class="section-title">My Journey</h2>
+        <div class="divider"></div>
+      </div>
 
-      <div class="reveal">
-        <div class="section-tag">Contact</div>
+      <!-- Mobile Tab Switcher -->
+      <div class="journey-tabs" role="tablist" aria-label="Journey category switcher">
+        <button type="button" class="journey-tab-btn active" role="tab" aria-selected="true" data-journey-tab="experience">
+          <i class="fas fa-briefcase"></i> Experience
+        </button>
+        <button type="button" class="journey-tab-btn" role="tab" aria-selected="false" data-journey-tab="achievement">
+          <i class="fas fa-trophy"></i> Achievements
+        </button>
+      </div>
+
+      <div class="exp-inner">
+        <!-- Experience Column -->
+        <div class="exp-col journey-active reveal" data-journey-panel="experience">
+          <div class="exp-col-title">
+            <div class="icon orange"><i class="fas fa-briefcase"></i></div>
+            Experience
+          </div>
+          <div class="timeline" data-experience-timeline></div>
+        </div>
+
+        <!-- Achievements Column -->
+        <div class="exp-col reveal" data-journey-panel="achievement">
+          <div class="exp-col-title">
+            Achievements
+            <div class="icon green"><i class="fas fa-trophy"></i></div>
+          </div>
+          <div class="timeline" data-achievement-timeline></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       06 — CONTACT
+  ================================================ -->
+  <section class="section contact has-parang" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag"><span class="chapter-num">06</span> Contact</div>
         <h2 class="section-title">Let's Work Together</h2>
         <div class="divider"></div>
       </div>
 
       <div class="contact-inner">
-
-        <!-- Left: Info -->
         <div class="reveal">
-          <p style="font-size:15px; color:var(--gray-dark); line-height:1.85; margin-bottom:36px;">
+          <p class="contact-lead">
             Have a project in mind or want to discuss automation, mechatronics, or any engineering challenge?
             I'm always open to new opportunities and collaborations.
           </p>
@@ -713,52 +483,49 @@
           </div>
 
           <div class="social-row">
-            <a href="https://www.linkedin.com/in/thompson-ray-a907b732a/" target="_blank" class="social-icon" title="LinkedIn">
+            <a href="https://www.linkedin.com/in/thompson-ray-a907b732a/" target="_blank" class="social-icon" title="LinkedIn" aria-label="LinkedIn">
               <i class="fab fa-linkedin-in"></i>
             </a>
-            <a href="https://github.com/consoekamti" target="_blank" class="social-icon" title="GitHub">
+            <a href="https://github.com/consoekamti" target="_blank" class="social-icon" title="GitHub" aria-label="GitHub">
               <i class="fab fa-github"></i>
             </a>
-            <a href="https://wa.link/pphask" target="_blank" class="social-icon" title="WhatsApp">
+            <a href="https://wa.link/pphask" target="_blank" class="social-icon" title="WhatsApp" aria-label="WhatsApp">
               <i class="fab fa-whatsapp"></i>
             </a>
-            <a href="https://www.instagram.com/tmsnn_/" target="_blank" class="social-icon" title="Instagram">
+            <a href="https://www.instagram.com/tmsnn_/" target="_blank" class="social-icon" title="Instagram" aria-label="Instagram">
               <i class="fab fa-instagram"></i>
             </a>
-            <a href="https://www.turbosquid.com/Search/Artists/consoekamti" target="_blank" class="social-icon" title="TurboSquid">
+            <a href="https://www.turbosquid.com/Search/Artists/consoekamti" target="_blank" class="social-icon" title="TurboSquid" aria-label="TurboSquid">
               <i class="fas fa-cube"></i>
             </a>
-            <a href="https://grabcad.com/thompson.ray-1" target="_blank" class="social-icon" title="GrabCAD">
+            <a href="https://grabcad.com/thompson.ray-1" target="_blank" class="social-icon" title="GrabCAD" aria-label="GrabCAD">
               <i class="fas fa-drafting-compass"></i>
             </a>
           </div>
         </div>
 
-        <!-- Right: Form -->
-        <div class="contact-form reveal reveal-delay-1">
-          <h3 style="font-family:var(--font-display);font-size:1rem;margin-bottom:24px;color:var(--black);letter-spacing:2px;text-transform:uppercase;">
-            Send Me a Message
-          </h3>
+        <div class="contact-form reveal">
+          <h3 class="contact-form-title">Send Me a Message</h3>
 
           <div class="form-row">
             <div class="form-group">
               <label for="fname">First Name</label>
-              <input type="text" id="fname" placeholder="" />
+              <input type="text" id="fname" />
             </div>
             <div class="form-group">
               <label for="lname">Last Name</label>
-              <input type="text" id="lname" placeholder="" />
+              <input type="text" id="lname" />
             </div>
           </div>
 
           <div class="form-group">
             <label for="femail">Email Address</label>
-            <input type="email" id="femail" placeholder="" />
+            <input type="email" id="femail" />
           </div>
 
           <div class="form-group">
             <label for="fsubject">Subject</label>
-            <input type="text" id="fsubject" placeholder="" />
+            <input type="text" id="fsubject" />
           </div>
 
           <div class="form-group">
@@ -768,11 +535,10 @@
 
           <div id="formMsg" class="form-msg"></div>
 
-          <button class="btn btn-primary form-submit" onclick="submitForm()">
+          <button type="button" class="btn btn-primary form-submit" onclick="submitForm()">
             <i class="fas fa-paper-plane"></i> Send Message
           </button>
         </div>
-
       </div>
     </div>
   </section>
@@ -780,122 +546,101 @@
   <!-- ================================================
        FOOTER
   ================================================ -->
-  <footer class="footer" id="footer">
+  <footer class="footer has-kawung" id="footer">
     <div class="container">
-
       <div class="footer-inner">
-
-        <!-- Brand -->
         <div>
           <div class="footer-logo">Econ<span>.</span></div>
           <p class="footer-desc">
             Mechatronics Engineering student and PLC programmer, passionate about industrial automation,
             robotics, and mechanical design.
           </p>
-          <div class="social-row" style="margin-top:24px;">
-            <a href="https://www.linkedin.com/in/thompson-ray-a907b732a/" target="_blank"
-               class="social-icon" style="border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.6)">
+          <div class="social-row">
+            <a href="https://www.linkedin.com/in/thompson-ray-a907b732a/" target="_blank" class="social-icon" aria-label="LinkedIn">
               <i class="fab fa-linkedin-in"></i>
             </a>
-            <a href="https://github.com/consoekamti" target="_blank"
-               class="social-icon" style="border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.6)">
+            <a href="https://github.com/consoekamti" target="_blank" class="social-icon" aria-label="GitHub">
               <i class="fab fa-github"></i>
             </a>
-            <a href="https://wa.link/pphask" target="_blank"
-               class="social-icon" style="border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.6)">
+            <a href="https://wa.link/pphask" target="_blank" class="social-icon" aria-label="WhatsApp">
               <i class="fab fa-whatsapp"></i>
             </a>
-            <a href="https://www.instagram.com/tmsnn_/" target="_blank"
-               class="social-icon" style="border-color:rgba(255,255,255,0.15);color:rgba(255,255,255,0.6)">
+            <a href="https://www.instagram.com/tmsnn_/" target="_blank" class="social-icon" aria-label="Instagram">
               <i class="fab fa-instagram"></i>
             </a>
           </div>
         </div>
 
-        <!-- Quick Links -->
         <div>
           <div class="footer-title">Quick Links</div>
           <ul class="footer-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About Me</a></li>
             <li><a href="#skills">Skills</a></li>
+            <li><a href="#portfolio">Projects</a></li>
             <li><a href="#education">Education</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#experience">Journey</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
 
-        <!-- Contact & Profiles -->
         <div>
-          <div class="footer-title">Contact</div>
+          <div class="footer-title">Contact &amp; Profiles</div>
           <ul class="footer-links">
             <li>
-              <a href="tel:+6289560054590">
-                <i class="fas fa-phone" style="width:18px;opacity:0.5;margin-right:6px;"></i>
+              <a href="tel:+62895600545908">
+                <i class="fas fa-phone" style="width:18px;opacity:0.6;margin-right:6px;"></i>
                 +62 895-6005-45908
               </a>
             </li>
             <li>
               <a href="mailto:69.thompsonray@gmail.com">
-                <i class="fas fa-envelope" style="width:18px;opacity:0.5;margin-right:6px;"></i>
+                <i class="fas fa-envelope" style="width:18px;opacity:0.6;margin-right:6px;"></i>
                 69.thompsonray@gmail.com
               </a>
             </li>
             <li>
-              <a href="#">
-                <i class="fas fa-map-marker-alt" style="width:18px;opacity:0.5;margin-right:6px;"></i>
-                Surabaya, Indonesia
+              <a href="https://www.turbosquid.com/Search/Artists/consoekamti" target="_blank">
+                <i class="fas fa-cube" style="width:18px;opacity:0.6;margin-right:6px;"></i>
+                TurboSquid
+              </a>
+            </li>
+            <li>
+              <a href="https://grabcad.com/thompson.ray-1" target="_blank">
+                <i class="fas fa-drafting-compass" style="width:18px;opacity:0.6;margin-right:6px;"></i>
+                GrabCAD
               </a>
             </li>
           </ul>
-
-          <div style="margin-top:24px;">
-            <div class="footer-title">Profiles</div>
-            <ul class="footer-links">
-              <li>
-                <a href="https://www.turbosquid.com/Search/Artists/consoekamti" target="_blank">
-                  <i class="fas fa-cube" style="width:18px;opacity:0.5;margin-right:6px;"></i>
-                  TurboSquid
-                </a>
-              </li>
-              <li>
-                <a href="https://grabcad.com/thompson.ray-1" target="_blank">
-                  <i class="fas fa-drafting-compass" style="width:18px;opacity:0.5;margin-right:6px;"></i>
-                  GrabCAD
-                </a>
-              </li>
-            </ul>
-          </div>
         </div>
-
       </div>
 
       <div class="footer-bottom">
-        <div>© 2025 Thompson Ray. All rights reserved.</div>
+        <div>© 2026 Thompson Ray. All rights reserved.</div>
         <div>
           Designed with <span class="footer-heart">♥</span> by
-          <a href="https://www.linkedin.com/in/thompson-ray-a907b732a" target="_blank"
-             style="color:var(--orange);">Econ Gntg</a>
+          <a href="https://www.linkedin.com/in/thompson-ray-a907b732a" target="_blank" style="color:var(--accent);">Econ Gntg</a>
         </div>
       </div>
-
     </div>
   </footer>
 
-  <!-- ================================================
-       BACK TO TOP
-  ================================================ -->
-  <button class="back-top" id="backTop" aria-label="Back to top">
+  <button type="button" class="back-top" id="backTop" aria-label="Back to top">
     <i class="fas fa-chevron-up" style="font-size:14px;"></i>
   </button>
 
-  <!-- Scripts -->
-  <script src="media.js?v=20261226"></script>
-  <script src="experience.js?v=20261226"></script>
-  <script src="achievements.js?v=20261226"></script>
-  <script src="project.js?v=20261226"></script>
-  <script src="main.js?v=20261226"></script>
+  <!-- Data & Media Scripts -->
+  <script src="media.js?v=20261228"></script>
+  <script src="experience.js?v=20261228"></script>
+  <script src="achievements.js?v=20261228"></script>
+  <script src="project.js?v=20261228"></script>
 
+  <!-- GSAP 3 + ScrollTrigger & Lenis (CDN with graceful fallback) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- Main App -->
+  <script src="main.js?v=20261228"></script>
 </body>
 </html>

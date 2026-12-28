@@ -942,24 +942,162 @@ function closeMobile() {
   document.getElementById('hamburger').classList.remove('open');
 }
 
-/* ===== SCROLL EFFECTS ===== */
+/* ===== DUAL THEME TOGGLE ===== */
+function initThemeToggle() {
+  const btn = document.getElementById('themeToggle');
+  if (!btn) return;
+
+  const syncState = theme => {
+    btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+  };
+
+  syncState(document.documentElement.getAttribute('data-theme') || 'light');
+
+  btn.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    syncState(next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch (e) {}
+  });
+}
+
+/* ===== MOBILE JOURNEY TABS ===== */
+function initJourneyTabs() {
+  const tabs = document.querySelectorAll('.journey-tab-btn');
+  const panels = document.querySelectorAll('[data-journey-panel]');
+  if (!tabs.length || !panels.length) return;
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.journeyTab;
+      tabs.forEach(t => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach(p => {
+        p.classList.toggle('journey-active', p.dataset.journeyPanel === target);
+      });
+    });
+  });
+}
+
+/* ===== LENIS, GSAP PARALLAX & SCROLL EFFECTS ===== */
+let lenisInstance = null;
+
+function smoothScrollToY(topY) {
+  if (lenisInstance) {
+    lenisInstance.scrollTo(topY, { duration: 1.05 });
+  } else {
+    window.scrollTo({ top: topY, behavior: 'smooth' });
+  }
+}
+
 function initScrollEffects() {
-  const nav     = document.getElementById('mainNav');
-  const backTop = document.getElementById('backTop');
+  const nav      = document.getElementById('mainNav');
+  const backTop  = document.getElementById('backTop');
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-links a');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+
+  if (!prefersReduced && typeof window.Lenis !== 'undefined') {
+    lenisInstance = new window.Lenis({
+      duration: 1.1,
+      smoothWheel: true,
+      wheelMultiplier: 0.95
+    });
+
+    if (hasGsap) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+      lenisInstance.on('scroll', window.ScrollTrigger.update);
+      window.gsap.ticker.add(time => {
+        lenisInstance.raf(time * 1000);
+      });
+      window.gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = time => {
+        lenisInstance.raf(time);
+        requestAnimationFrame(raf);
+      };
+      requestAnimationFrame(raf);
+    }
+  } else if (hasGsap) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+  }
+
+  // Hero scroll parallax + subtle desktop mouse parallax
+  const hero = document.querySelector('.hero');
+  const parallaxLayers = document.querySelectorAll('.hero [data-parallax-speed]');
+  if (hero && parallaxLayers.length && !prefersReduced) {
+    if (hasGsap) {
+      parallaxLayers.forEach(layer => {
+        const speed = Number(layer.dataset.parallaxSpeed || 0.2);
+        window.gsap.to(layer, {
+          yPercent: speed * 42,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: hero,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+      });
+    }
+
+    if (window.matchMedia('(pointer: fine)').matches) {
+      hero.addEventListener('pointermove', e => {
+        const rect = hero.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        parallaxLayers.forEach(layer => {
+          const depth = Number(layer.dataset.mouseDepth || 10);
+          layer.style.transform = `translate3d(${(-nx * depth).toFixed(1)}px, ${(-ny * depth * 0.6).toFixed(1)}px, 0)`;
+        });
+      });
+      hero.addEventListener('pointerleave', () => {
+        parallaxLayers.forEach(layer => {
+          layer.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+    }
+  }
+
+  // Smooth GSAP ScrollTrigger reveals with fallback
+  const revealEls = document.querySelectorAll('.reveal');
+  if (hasGsap && !prefersReduced) {
+    document.documentElement.classList.add('js-reveal-ready');
+    revealEls.forEach(el => {
+      window.gsap.fromTo(
+        el,
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            once: true
+          }
+        }
+      );
+    });
+  } else {
+    revealEls.forEach(el => el.classList.add('visible'));
+  }
 
   function onScroll() {
     const y = window.scrollY;
-
-    // Nav shadow
-    nav && nav.classList.toggle('scrolled', y > 50);
-
-    // Back to top button
+    nav && nav.classList.toggle('scrolled', y > 40);
     backTop && backTop.classList.toggle('visible', y > 400);
 
-    // Active nav link highlight
-    const navOffset = (nav ? nav.offsetHeight : 72) + 24;
+    const anchorOffset = 112;
     const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 4;
     let currentId = '';
 
@@ -968,7 +1106,7 @@ function initScrollEffects() {
     } else {
       sections.forEach(s => {
         if (s.hidden) return;
-        const top = s.offsetTop - navOffset;
+        const top = s.offsetTop - anchorOffset;
         const bottom = top + s.offsetHeight;
         if (y >= top && y < bottom) {
           currentId = s.id;
@@ -981,37 +1119,30 @@ function initScrollEffects() {
       const active = document.querySelector(`.nav-links a[href="#${currentId}"]`);
       if (active) active.classList.add('active');
     }
-
-    // Reveal on scroll
-    document.querySelectorAll('.reveal').forEach(el => {
-      if (el.getBoundingClientRect().top < window.innerHeight - 60) {
-        el.classList.add('visible');
-      }
-    });
   }
 
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     const href = link.getAttribute('href');
     if (!href || href === '#') return;
     link.addEventListener('click', e => {
-      const target = document.querySelector(href);
+      const targetId = href === '#journey' ? '#experience' : href;
+      const target = document.querySelector(targetId);
       if (!target) return;
       e.preventDefault();
-      const navHeight = nav ? nav.offsetHeight : 72;
-      const offset = target.id === 'home' ? 0 : navHeight - 16;
+      const offset = target.id === 'home' ? 0 : 96;
       const targetTop = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
 
       navLinks.forEach(a => a.classList.remove('active'));
-      const matchingNav = document.querySelector(`.nav-links a[href="${href}"]`);
+      const matchingNav = document.querySelector(`.nav-links a[href="${targetId}"]`);
       if (matchingNav) matchingNav.classList.add('active');
 
-      window.scrollTo({ top: targetTop, behavior: 'smooth' });
+      smoothScrollToY(targetTop);
       history.replaceState(null, '', href);
     });
   });
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll(); // run once on load
+  onScroll();
 }
 
 /* ===== BACK TO TOP ===== */
@@ -1019,7 +1150,7 @@ function initBackTop() {
   const btn = document.getElementById('backTop');
   if (btn) {
     btn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      smoothScrollToY(0);
     });
   }
 }
@@ -1043,7 +1174,9 @@ window.clearMessages = function () {
 
 /* ===== INIT ===== */
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   renderTimelineSections();
+  initJourneyTabs();
   initProfileSliders();
   initSkillsFilter();
   initPortfolioFilter();
